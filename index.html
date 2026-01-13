@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Ridewalls — Designed To Elevate Your Space</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- Spline Viewer for hero cover -->
+  <script type="module" src="https://unpkg.com/@splinetool/viewer@latest/build/spline-viewer.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0b0c;
+      --bg-soft: #111114;
+      --text: #f5f7fb;
+      --muted: #a8adb7;
+      --border: #1f1f24;
+      --red: #e11d48;
+      --red-500: #ef4444;
+      --card: rgba(255,255,255,0.05);
+    }
+    * { box-sizing: border-box }
+    html, body { height: 100% }
+    body {
+      margin: 0;
+      font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, 'Helvetica Neue', Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    a { color: inherit; text-decoration: none }
+    button { font-family: inherit; cursor: pointer }
+    img { display: block }
+
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 16px }
+    .section { padding: 48px 0 }
+    .grid { display: grid; gap: 16px }
+    @media (min-width: 640px) { .grid.cols-2 { grid-template-columns: repeat(2, 1fr) } }
+    @media (min-width: 1024px) { .grid.cols-3 { grid-template-columns: repeat(3, 1fr) } }
+
+    .navbar {
+      position: sticky; top: 0; z-index: 40;
+      backdrop-filter: blur(8px);
+      background: rgba(0,0,0,0.6);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner { height: 64px; display: flex; align-items: center; justify-content: space-between }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; letter-spacing: .2px }
+    .brand-logo {
+  width: 32px;      
+  height: 32px;
+  border-radius: 6px;
+  object-fit: cover;
+}
+    .nav-links { display: none; gap: 16px }
+    .nav-link { color: #cbd5e1; font-size: 14px }
+    .nav-link.active { color: var(--red) }
+    @media (min-width: 768px) { .nav-links { display: flex } }
+
+    .icon-btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 10px; border-radius: 10px; background: rgba(255,255,255,0.06);
+      color: #cbd5e1; border: 1px solid var(--border);
+    }
+    .cart-btn {
+      background: rgba(225, 29, 72, 0.18); color: var(--red);
+      border: 1px solid rgba(225, 29, 72, 0.25);
+      position: relative;
+    }
+    .badge {
+      position: absolute; top: -6px; right: -6px;
+      font-size: 10px; background: var(--red); color: white;
+      border-radius: 999px; padding: 2px 6px; line-height: 1;
+    }
+
+    .hero { position: relative; min-height: 70vh; overflow: hidden; background: black }
+    .hero-cover { position: absolute; inset: 0 }
+    .hero-overlay { position: absolute; inset: 0;
+      background: linear-gradient(to bottom, rgba(0,0,0,0.75), rgba(0,0,0,0.6), rgba(0,0,0,1));
+    }
+    .hero-content { position: relative; padding: 80px 0 }
+    .title { font-size: clamp(32px, 6vw, 64px); font-weight: 800; letter-spacing: -0.02em; max-width: 720px }
+    .subtitle { margin-top: 12px; color: #cbd5e1; max-width: 560px }
+    .cta { display: flex; gap: 12px; margin-top: 24px }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 12px 16px; border-radius: 10px; border: 1px solid transparent;
+      font-weight: 600; font-size: 14px;
+    }
+    .btn-red { background: var(--red); color: white }
+    .btn-red:hover { background: var(--red-500) }
+    .btn-ghost { background: rgba(255,255,255,0.08); color: white; border-color: var(--border) }
+    .btn-ghost:hover { background: rgba(255,255,255,0.12) }
+
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px; overflow: hidden;
+      transition: transform .2s ease;
+    }
+    .card:hover { transform: translateY(-4px) }
+    .thumb { position: relative; aspect-ratio: 16 / 10; overflow: hidden }
+    .thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease }
+    .card:hover .thumb img { transform: scale(1.05) }
+    .thumb::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.7), rgba(0,0,0,0.2), rgba(0,0,0,0)) }
+    .card-body { padding: 16px; display: flex; align-items: center; justify-content: space-between }
+    .card-title { font-weight: 600 }
+    .pill { background: var(--red); color: white; padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 600 }
+
+    .product-thumb { position: relative; aspect-ratio: 4 / 5; overflow: hidden }
+    .product-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease }
+    .product-card:hover .product-thumb img { transform: scale(1.05) }
+    .product-thumb::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.6), rgba(0,0,0,0.2), rgba(0,0,0,0)) }
+    .product-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; transition: transform .2s ease }
+    .product-card:hover { transform: translateY(-4px) }
+    .product-body { padding: 16px }
+    .price { color: var(--red); font-weight: 600 }
+    .qty { display: inline-flex; align-items: center; gap: 8px }
+    .qty input { width: 48px; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--border); background: rgba(255,255,255,0.06); color: white }
+
+    .banner { position: relative; height: 220px; }
+    .banner img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover }
+    .banner::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0,0,0,0.7), rgba(0,0,0,0.6), rgba(0,0,0,1)) }
+    .banner-inner { position: relative; height: 100%; display: flex; align-items: flex-end; padding-bottom: 16px }
+
+    .overlay {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.6);
+      opacity: 0; pointer-events: none; transition: opacity .2s ease; z-index: 49;
+    }
+    .overlay.show { opacity: 1; pointer-events: auto }
+    .drawer {
+      position: fixed; top: 0; right: 0; height: 100vh; width: 100%; max-width: 420px;
+      background: rgba(0,0,0,0.95); border-left: 1px solid var(--border); transform: translateX(100%);
+      transition: transform .25s ease; z-index: 50;
+      display: flex; flex-direction: column;
+    }
+    .drawer.show { transform: translateX(0) }
+    .drawer-header { padding: 16px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border) }
+    .drawer-body { padding: 16px; overflow-y: auto; flex: 1 }
+    .drawer-footer { padding: 16px; border-top: 1px solid var(--border) }
+    .item { display: flex; gap: 12px; align-items: center }
+    .item img { width: 64px; height: 64px; border-radius: 10px; object-fit: cover }
+    .muted { color: #94a3b8; font-size: 13px }
+
+    footer { border-top: 1px solid var(--border); margin-top: 48px }
+    .footer-inner { display: flex; flex-direction: column; gap: 12px; align-items: center; justify-content: space-between; padding: 24px 0 }
+    @media (min-width: 768px) { .footer-inner { flex-direction: row } }
+
+    .hidden { display: none !important }
+
+    /* Checkout Modal */
+    .modal {
+      position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
+      z-index: 60; opacity: 0; pointer-events: none; transition: opacity .2s ease;
+    }
+    .modal.show { opacity: 1; pointer-events: auto }
+    .modal-backdrop { position: absolute; inset: 0; background: rgba(0,0,0,0.7) }
+    .modal-card {
+      position: relative; z-index: 61; width: 100%; max-width: 520px;
+      background: rgba(0,0,0,0.95); border: 1px solid var(--border); border-radius: 16px; padding: 16px;
+    }
+    .field { margin-bottom: 12px }
+    .label { color: #94a3b8; font-size: 13px; display: block; margin-bottom: 6px }
+    .input, .textarea {
+      width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border);
+      background: rgba(255,255,255,0.06); color: white; font-size: 14px;
+    }
+    .actions { display: flex; gap: 8px; margin-top: 8px }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container">
+      <div class="nav-inner">
+        <a href="#/" class="brand">
+ 	 <img src="logo.jpeg" alt="Ridewalls Logo" class="brand-logo">
+ 	 <span>Ridewalls</span>
+	</a>       
+        <nav class="nav-links">
+          <a href="#/" class="nav-link" data-route="/">Home</a>
+          <a href="#/cars" class="nav-link" data-route="/cars">Cars</a>
+          <a href="#/bikes" class="nav-link" data-route="/bikes">Bikes</a>
+          <a href="#/nature" class="nav-link" data-route="/nature">Nature</a>
+          <a href="#/custom" class="nav-link" data-route="/custom">Customized</a>
+        </nav>
+        <div style="display:flex; align-items:center; gap:8px">
+          <button class="icon-btn cart-btn" id="openCartBtn" aria-label="Open cart">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path d="M6 6h15l-1.5 9h-13L4 4H2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <span class="badge hidden" id="cartCount">0</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main router outlet -->
+  <main id="app">
+    <!-- Home -->
+    <section id="homePage">
+      <div class="hero">
+        <div class="hero-cover">
+          <spline-viewer url="https://prod.spline.design/4Tf9WOIaWs6LOezG/scene.splinecode"></spline-viewer>
+        </div>
+        <div class="hero-overlay"></div>
+        <div class="container hero-content">
+          <h1 class="title">Bold, modern wall art for those who love motion</h1>
+          <p class="subtitle">Premium posters inspired by cars, bikes, and nature. Free delivery and easy ordering via WhatsApp.</p>
+          <div class="cta">
+            <a href="#/cars" class="btn btn-red">Shop Cars</a>
+            <a href="#/custom" class="btn btn-ghost">Request Custom</a>
+          </div>
+        </div>
+      </div>
+
+      <section class="section">
+        <div class="container">
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:16px">
+            <h2 style="font-size:22px; font-weight:700">Shop by Category</h2>
+          </div>
+          <div class="grid cols-3" id="categoryGrid"></div>
+        </div>
+      </section>
+    </section>
+
+    <!-- Category -->
+    <section id="categoryPage" class="hidden">
+      <div class="banner">
+        <img id="bannerImage" src="" alt="">
+        <div class="container banner-inner">
+          <h1 id="bannerTitle" style="font-size:28px; font-weight:800"></h1>
+        </div>
+      </div>
+      <div class="container section">
+        <div class="grid cols-3" id="productGrid"></div>
+      </div>
+    </section>
+
+    <!-- Custom -->
+    <section id="customPage" class="hidden">
+      <div class="banner" style="height:180px">
+        <div class="container banner-inner">
+          <h1 style="font-size:28px; font-weight:800">Customized Poster</h1>
+        </div>
+      </div>
+      <div class="container section">
+        <div class="card" style="padding:16px">
+          <p class="muted" style="margin-bottom:16px">Share your idea, vehicle, or memory and we’ll turn it into unique wall art. Submit and we’ll continue on WhatsApp.</p>
+          <form id="customForm">
+            <div style="display:grid; gap:12px">
+              <div>
+                <label class="muted" style="display:block; margin-bottom:6px">Your Name</label>
+                <input id="cfName" required class="qty" style="width:100%" />
+              </div>
+              <div>
+                <label class="muted" style="display:block; margin-bottom:6px">Phone (optional)</label>
+                <input id="cfPhone" class="qty" style="width:100%" />
+              </div>
+              <div>
+                <label class="muted" style="display:block; margin-bottom:6px">Home Address</label>
+                <textarea id="cfAddress" required rows="3" class="qty" style="width:100%"></textarea>
+              </div>
+              <div>
+                <label class="muted" style="display:block; margin-bottom:6px">Describe your idea</label>
+                <textarea id="cfIdea" required rows="4" class="qty" style="width:100%"></textarea>
+              </div>
+              <div>
+                <label class="muted" style="display:block; margin-bottom:6px">Reference link (optional)</label>
+                <input id="cfRef" placeholder="Image URL, Instagram post, etc." class="qty" style="width:100%" />
+              </div>
+            </div>
+            <div style="padding-top:12px">
+              <button type="submit" class="btn btn-red">Send via WhatsApp</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-inner">
+      <p class="muted">© <span id="year"></span> Ridewalls — Free delivery • WhatsApp ordering</p>
+      <div style="display:flex; gap:12px">
+        <a href="#/custom" class="btn btn-red">Request Custom</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cart Drawer -->
+  <div class="overlay" id="overlay"></div>
+  <aside class="drawer" id="drawer" aria-hidden="true">
+    <div class="drawer-header">
+      <strong>Your Cart</strong>
+      <button class="icon-btn" id="closeCartBtn" aria-label="Close cart">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+          <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+    <div class="drawer-body" id="cartItems"></div>
+    <div class="drawer-footer">
+      <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px">
+        <span class="muted">Subtotal</span>
+        <strong id="subtotal">$0.00</strong>
+      </div>
+      <div style="display:flex; gap:8px">
+        <button class="btn btn-ghost" id="clearBtn">Clear</button>
+        <button class="btn btn-red" id="checkoutBtn">Checkout via WhatsApp</button>
+      </div>
+      <p class="muted" style="margin-top:8px; font-size:12px">Checkout happens via WhatsApp. We’ll confirm your order there.</p>
+    </div>
+  </aside>
+
+  <!-- Checkout Modal -->
+  <div class="modal" id="checkoutModal" aria-hidden="true">
+    <div class="modal-backdrop" id="coBackdrop"></div>
+    <div class="modal-card">
+      <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px">
+        <strong>Enter your details</strong>
+        <button class="icon-btn" id="coCloseBtn" aria-label="Close">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+      <p class="muted" style="margin-bottom:12px">We’ll include these in your WhatsApp order.</p>
+      <div class="field">
+        <label class="label">Full Name</label>
+        <input id="coName" class="input" />
+      </div>
+      <div class="field">
+        <label class="label">Phone</label>
+        <input id="coPhone" class="input" />
+      </div>
+      <div class="field">
+        <label class="label">Home Address</label>
+        <textarea id="coAddress" rows="3" class="textarea"></textarea>
+      </div>
+      <div class="actions">
+        <button class="btn btn-ghost" id="coCancelBtn">Cancel</button>
+        <button class="btn btn-red" id="coConfirmBtn">Continue to WhatsApp</button>
+      </div>
+      <p class="muted" style="margin-top:8px; font-size:12px">Delivery is free. We’ll confirm your order on WhatsApp.</p>
+    </div>
+  </div>
+
+  <script>
+    // Data
+    const categories = [
+      { key: 'cars', name: 'Cars', cover: 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?q=80&w=1600&auto=format&fit=crop' },
+      { key: 'bikes', name: 'Bikes', cover: 'https://images.unsplash.com/photo-1518659542689-4fdca270b4b1?q=80&w=1600&auto=format&fit=crop' },
+      { key: 'nature', name: 'Nature', cover: 'https://images.unsplash.com/photo-1501785888041-af3ef285b470?q=80&w=1600&auto=format&fit=crop' },
+    ];
+    const products = {
+      cars: [
+        { id: 'car-gt', title: 'Midnight GT', price: 29.99, image: 'https://images.unsplash.com/photo-1483721310020-03333e577078?q=80&w=1200&auto=format&fit=crop' },
+        { id: 'car-911', title: 'Crimson 911', price: 34.99, image: 'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?q=80&w=1200&auto=format&fit=crop' },
+        { id: 'car-m3', title: 'Urban M3', price: 32.00, image: 'https://images.unsplash.com/photo-1542362567-b07e54358753?q=80&w=1200&auto=format&fit=crop' },
+        { id: 'car-super', title: 'Apex Supercar', price: 39.00, image: 'https://images.unsplash.com/photo-1511397749386-01c1fcbba560?q=80&w=1200&auto=format&fit=crop' },
+      ],
+      bikes: [
+        { id: 'bike-racer', title: 'Redline Racer', price: 24.50, image: 'https://images.unsplash.com/photo-1516321497487-e288fb19713f?q=80&w=1200&auto=format&fit=crop' },
+        { id: 'bike-cruiser', title: 'Night Cruiser', price: 27.00, image: 'https://images.unsplash.com/photo-1476480862126-9c44320c8a9b?q=80&w=1200&auto=format&fit=crop' },
+        { id: 'bike-vintage', title: 'Vintage Speed', price: 26.00, image: 'https://images.unsplash.com/photo-1508599312726-2953fdf27964?q=80&w=1200&auto=format&fit=crop' },
+        { id: 'bike-mtb', title: 'Trail MTB', price: 28.00, image: 'https://images.unsplash.com/photo-1444491741275-3747c53c84f2?q=80&w=1200&auto=format&fit=crop' },
+      ],
+      nature: [
+        { id: 'nature-peak', title: 'Crimson Peak', price: 21.00, image: 'https://images.unsplash.com/photo-1501785888041-af3ef285b470?q=80&w=1200&auto=format&fit=crop' },
+        { id: 'nature-forest', title: 'Silent Forest', price: 23.00, image: 'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?q=80&w=1200&auto=format&fit=crop' },
+        { id: 'nature-lake', title: 'Mirror Lake', price: 25.00, image: 'https://images.unsplash.com/photo-1526481280698-7661a20c4e4e?q=80&w=1200&auto=format&fit=crop' },
+        { id: 'nature-dune', title: 'Scarlet Dunes', price: 22.00, image: 'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1200&auto=format&fit=crop' },
+      ],
+    };
+
+    // Utilities
+    const $ = (sel) => document.querySelector(sel);
+    const fmt = (n) => `$${n.toFixed(2)}`;
+
+    // Simple hash router
+    function setActiveNav(route) {
+      document.querySelectorAll('.nav-link').forEach(a => {
+        a.classList.toggle('active', a.getAttribute('href') === `#${route}`);
+      });
+    }
+    function renderRoute() {
+      const hash = location.hash || '#/';
+      const [, path] = hash.split('#');
+      const parts = (path || '/').split('/').filter(Boolean);
+      const page = parts[0] || '';
+
+      $('#homePage').classList.add('hidden');
+      $('#categoryPage').classList.add('hidden');
+      $('#customPage').classList.add('hidden');
+
+      if (page === '') {
+        $('#homePage').classList.remove('hidden');
+        setActiveNav('/');
+        renderHome();
+      } else if (page === 'cars' || page === 'bikes' || page === 'nature') {
+        $('#categoryPage').classList.remove('hidden');
+        setActiveNav(`/${page}`);
+        renderCategory(page);
+      } else if (page === 'custom') {
+        $('#customPage').classList.remove('hidden');
+        setActiveNav('/custom');
+      } else {
+        location.hash = '#/';
+      }
+    }
+
+    // Home
+    function renderHome() {
+      const grid = $('#categoryGrid');
+      grid.innerHTML = '';
+      categories.forEach(cat => {
+        const card = document.createElement('a');
+        card.href = `#/` + cat.key;
+        card.className = 'card';
+        card.innerHTML = `
+          <div class="thumb"><img src="${cat.cover}" alt="${cat.name}"></div>
+          <div class="card-body">
+            <div>
+              <div class="card-title">${cat.name}</div>
+              <div class="muted" style="font-size:13px">Premium posters • Free delivery</div>
+            </div>
+            <span class="pill">Explore</span>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    // Category
+    function renderCategory(slug) {
+      const catMeta = categories.find(c => c.key === slug);
+      $('#bannerImage').src = catMeta ? catMeta.cover : '';
+      $('#bannerTitle').textContent = catMeta ? catMeta.name : 'Shop';
+
+      const list = products[slug] || [];
+      const grid = $('#productGrid');
+      grid.innerHTML = '';
+      list.forEach(p => {
+        const card = document.createElement('div');
+        card.className = 'product-card';
+        card.innerHTML = `
+          <div class="product-thumb"><img src="${p.image}" alt="${p.title}"></div>
+          <div class="product-body">
+            <div style="display:flex; align-items:center; justify-content:space-between">
+              <div>
+                <div class="card-title">${p.title}</div>
+                <div class="price">${fmt(p.price)}</div>
+              </div>
+              <div class="qty">
+                <button class="icon-btn" data-action="dec" aria-label="Decrease">-</button>
+                <input type="number" min="1" max="99" value="1" />
+                <button class="icon-btn" data-action="inc" aria-label="Increase">+</button>
+              </div>
+            </div>
+            <div style="display:flex; justify-content:flex-end; margin-top:12px">
+              <button class="btn btn-red" data-action="add">Add to cart</button>
+            </div>
+          </div>
+        `;
+        const dec = card.querySelector('[data-action="dec"]');
+        const inc = card.querySelector('[data-action="inc"]');
+        const qtyInput = card.querySelector('input[type="number"]');
+        const add = card.querySelector('[data-action="add"]');
+
+        dec.addEventListener('click', () => qtyInput.value = Math.max(1, (+qtyInput.value || 1) - 1));
+        inc.addEventListener('click', () => qtyInput.value = Math.min(99, (+qtyInput.value || 1) + 1));
+        add.addEventListener('click', () => addToCart(p, +qtyInput.value || 1));
+
+        grid.appendChild(card);
+      });
+    }
+
+    // Cart state
+    const CART_KEY = 'ridewalls_cart';
+    const DETAILS_KEY = 'ridewalls_details';
+
+    function getCart() {
+      try {
+        const raw = localStorage.getItem(CART_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch { return [] }
+    }
+    function setCart(items) {
+      try { localStorage.setItem(CART_KEY, JSON.stringify(items)); } catch {}
+      renderCart();
+    }
+    function addToCart(product, qty=1) {
+      const items = getCart();
+      const existing = items.find(i => i.id === product.id);
+      if (existing) {
+        existing.qty = Math.min(99, existing.qty + qty);
+      } else {
+        items.push({ ...product, qty });
+      }
+      setCart(items);
+      openCart();
+    }
+    function setQuantity(id, qty) {
+      const items = getCart().map(i => i.id === id ? { ...i, qty: Math.max(1, Math.min(99, qty)) } : i);
+      setCart(items);
+    }
+    function removeItem(id) {
+      const items = getCart().filter(i => i.id !== id);
+      setCart(items);
+    }
+    function clearCart() { setCart([]) }
+    function subtotal() {
+      return getCart().reduce((sum, i) => sum + i.price * i.qty, 0);
+    }
+
+    // Buyer details
+    function getDetails() {
+      try {
+        const raw = localStorage.getItem(DETAILS_KEY);
+        return raw ? JSON.parse(raw) : { name: '', phone: '', address: '' };
+      } catch { return { name: '', phone: '', address: '' } }
+    }
+    function setDetails(d) {
+      try { localStorage.setItem(DETAILS_KEY, JSON.stringify(d)); } catch {}
+    }
+
+    // Cart UI
+    function renderCart() {
+      const items = getCart();
+      const list = $('#cartItems');
+      const count = items.reduce((sum, i) => sum + i.qty, 0);
+      const badge = $('#cartCount');
+
+      if (count > 0) {
+        badge.classList.remove('hidden');
+        badge.textContent = String(count);
+      } else {
+        badge.classList.add('hidden');
+      }
+
+      list.innerHTML = items.length === 0
+        ? '<p class="muted">Your cart is empty.</p>'
+        : '';
+
+      items.forEach(it => {
+        const row = document.createElement('div');
+        row.className = 'item';
+        row.innerHTML = `
+          <img src="${it.image}" alt="${it.title}">
+          <div style="flex:1">
+            <div style="font-weight:600">${it.title}</div>
+            <div class="price">${fmt(it.price)}</div>
+            <div style="display:flex; align-items:center; gap:8px; margin-top:8px">
+              <input type="number" min="1" max="99" value="${it.qty}" class="qty" style="width:64px">
+              <button class="icon-btn" data-action="remove">Remove</button>
+            </div>
+          </div>
+        `;
+        const qtyInput = row.querySelector('input[type="number"]');
+        qtyInput.addEventListener('change', e => setQuantity(it.id, Number(e.target.value)));
+        row.querySelector('[data-action="remove"]').addEventListener('click', () => removeItem(it.id));
+        list.appendChild(row);
+      });
+
+      $('#subtotal').textContent = fmt(subtotal());
+    }
+
+    function openCart() {
+      $('#overlay').classList.add('show');
+      $('#drawer').classList.add('show');
+      $('#drawer').setAttribute('aria-hidden', 'false');
+    }
+    function closeCart() {
+      $('#overlay').classList.remove('show');
+      $('#drawer').classList.remove('show');
+      $('#drawer').setAttribute('aria-hidden', 'true');
+    }
+
+    // Checkout modal controls
+    function openCheckoutModal() {
+      const modal = $('#checkoutModal');
+      const details = getDetails();
+      $('#coName').value = details.name || '';
+      $('#coPhone').value = details.phone || '';
+      $('#coAddress').value = details.address || '';
+      modal.classList.add('show');
+      modal.setAttribute('aria-hidden', 'false');
+    }
+    function closeCheckoutModal() {
+      const modal = $('#checkoutModal');
+      modal.classList.remove('show');
+      modal.setAttribute('aria-hidden', 'true');
+    }
+
+    function startCheckout() {
+      const items = getCart();
+      if (items.length === 0) return;
+      openCheckoutModal();
+    }
+
+    // WhatsApp checkout with details
+    function confirmCheckout() {
+      const name = $('#coName').value.trim();
+      const phone = $('#coPhone').value.trim();
+      const address = $('#coAddress').value.trim();
+      if (!name || !phone || !address) {
+        alert('Please enter your Full Name, Phone, and Home Address to continue.');
+        return;
+      }
+      setDetails({ name, phone, address });
+
+      const items = getCart();
+      if (items.length === 0) return;
+      const lines = items.map(it => `${it.title} x${it.qty} - ${fmt(it.price * it.qty)}`);
+      const message = [
+        '*Ridewalls Order*',
+        `Name: ${name}`,
+        `Phone: ${phone}`,
+        `Address: ${address}`,
+        ...lines,
+        `Subtotal: ${fmt(subtotal())}`,
+        '',
+        'Delivery: Free',
+        'Please confirm my order.'
+      ].join('\n');
+      const url = `https://wa.me/94742079706?text=${encodeURIComponent(message)}`;
+      window.open(url, '_blank');
+      closeCheckoutModal();
+      closeCart();
+    }
+
+    // Custom form (with address added)
+    $('#customForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const saved = getDetails();
+      const name = ($('#cfName').value || saved.name || '').trim();
+      const phone = ($('#cfPhone').value || saved.phone || '').trim();
+      const address = ($('#cfAddress').value || saved.address || '').trim();
+      const idea = $('#cfIdea').value.trim();
+      const ref = $('#cfRef').value.trim();
+
+      // Persist latest details
+      setDetails({ name, phone, address });
+
+      const message = [
+        '*Ridewalls Custom Poster Request*',
+        `Name: ${name}`,
+        phone ? `Phone: ${phone}` : null,
+        `Address: ${address}`,
+        `Idea: ${idea}`,
+        ref ? `Reference: ${ref}` : null,
+        '',
+        'Please help me create a custom poster.'
+      ].filter(Boolean).join('\n');
+      const url = `https://wa.me/94742079706?text=${encodeURIComponent(message)}`;
+      window.open(url, '_blank');
+    });
+
+    // Events
+    $('#openCartBtn').addEventListener('click', openCart);
+    $('#closeCartBtn').addEventListener('click', closeCart);
+    $('#overlay').addEventListener('click', closeCart);
+    $('#clearBtn').addEventListener('click', clearCart);
+
+    // Replace direct checkout with modal step
+    $('#checkoutBtn').addEventListener('click', startCheckout);
+    $('#coBackdrop').addEventListener('click', closeCheckoutModal);
+    $('#coCloseBtn').addEventListener('click', closeCheckoutModal);
+    $('#coCancelBtn').addEventListener('click', closeCheckoutModal);
+    $('#coConfirmBtn').addEventListener('click', confirmCheckout);
+
+    // Init
+    window.addEventListener('hashchange', renderRoute);
+    window.addEventListener('load', () => {
+      $('#year').textContent = new Date().getFullYear();
+      renderCart();
+      renderRoute();
+    });
+  </script>
+</body>
+</html>
